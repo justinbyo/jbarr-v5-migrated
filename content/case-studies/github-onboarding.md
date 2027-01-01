@@ -10,4 +10,4 @@ media:
     display: scroll
 ---
 
-Seven in ten new users left within two weeks, many of them new to coding. We replaced a crowded page with a short checklist, videos and beginner guides.
+Seven in ten new users left within two weeks, many of them new to coding. We replaced a crowded page with a short checklist, videos, and beginner guides.

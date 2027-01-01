@@ -14,13 +14,15 @@ export default function About() {
         <img className="about--photo" src={assetPath(PHOTO)} alt="Justin Barr Young" />
       )}
       <div className="about--content">
-        <h2 className="section--heading">Product, design and code in one person</h2>
+        <h2 className="section--heading">Product, design, and code in one person</h2>
         <p>
-          I started out designing and coding websites in Los Angeles, then moved into product. I
+          I started out designing and coding web apps in Los Angeles, then moved into product. I
           still do all three, now with AI tools, so ideas turn into working prototypes fast.
         </p>
-        <p>I also teach and mentor, including at UCLA.</p>
-        <p>I live in Los Angeles and work with teams here and remotely.</p>
+        <p>
+          I live in Los Angeles and work with teams here and remotely. I also teach and mentor,
+          including at UCLA.
+        </p>
       </div>
     </section>
   );

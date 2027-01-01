@@ -42,7 +42,7 @@ const SERVICES: Service[] = [
       "Wireframes and a product plan",
       "A working prototype, built with AI",
       "What we learned from customer tests",
-      "Advice to build it, change it or stop",
+      "Advice to build it, change it, or stop",
     ],
     timing: "Four to six weeks",
   },

@@ -34,7 +34,6 @@ export default function Header({ variant }: { variant?: "portfolio" }) {
     <header className="site-header">
       <div className="site-header--inner">
         <SiteName />
-        <ThemeToggle />
         <nav className="site-nav" aria-label="Main">
           <a href="#services">Services</a>
           <a href="#work">Work</a>
@@ -46,6 +45,7 @@ export default function Header({ variant }: { variant?: "portfolio" }) {
             Email me
           </a>
         </nav>
+        <ThemeToggle />
       </div>
     </header>
   );

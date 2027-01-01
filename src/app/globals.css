@@ -743,7 +743,6 @@ header.site-header {
 }
 
 .site-header .theme-toggle {
-  margin-left: auto;
   min-height: 44px;
   min-width: 44px;
   justify-content: center;
@@ -757,6 +756,7 @@ header.site-header {
   font-size: 1rem;
   gap: 0 24px;
   line-height: 1.6;
+  margin-left: auto;
 }
 
 .site-nav a {
@@ -1095,7 +1095,13 @@ section.contact {
     column-gap: 12px;
   }
 
+  .site-header .theme-toggle {
+    margin-left: auto;
+  }
+
   .site-nav {
+    margin-left: 0;
+    order: 1;
     width: 100%;
   }
 }

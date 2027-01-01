@@ -21,7 +21,7 @@ const STEPS: Step[] = [
   {
     title: "Delivery",
     description:
-      "You get the finished work, plus the files, notes and walkthrough your team needs to take it from there.",
+      "You get the finished work, plus the files, notes, and walkthrough your team needs to take it from there.",
   },
 ];
 

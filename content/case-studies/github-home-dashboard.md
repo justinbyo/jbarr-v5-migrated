@@ -1,17 +1,13 @@
 ---
-title: "Improving GitHub's Homepage for 2M Daily Users"
+title: "Fixing a homepage people had complained about for years"
 employer: "GitHub"
 order: 5
 visible: true
+result: "More than 90% of the feedback was positive."
+alt: "GitHub homepage showing tasks, pull requests and issues"
 media:
   - src: /images/case-studies/dashboard.png
     display: scroll
 ---
 
-GitHub's home dashboard had a reputation problem. Despite 2M daily visitors, users loudly complained it lacked utility and GitHub was stuck with no meaningful improvements for years. I led over 20 cross-functional contributors to reimagine and execute an ambitious redesign in a matter of weeks.
-
-- Fixed long-standing perception problem: "Damn. Nice."
-- Added 10k+ users daily during public preview with over >90% positive feedback
-- Integrated Copilot agent orchestration for AI-assisted task management
-- Surfaced core workflows for pull requests and issue navigation
-
+Two million people a day landed on a page they said wasn’t useful. I led more than 20 people across design, engineering and research to rethink it in a matter of weeks.

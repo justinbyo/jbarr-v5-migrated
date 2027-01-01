@@ -1,18 +1,13 @@
 ---
-title: "Scaled Security Platform for Enterprise Growth"
-employer: "Signal Sciences (acquired by Fastly)"
-order: 6
+title: "Helping a startup grow from dozens of customers to hundreds"
+employer: "Signal Sciences, acquired by Fastly"
+order: 4
 visible: true
+result: "Support tickets fell 12%, and the company sold for $825 million."
+alt: "Signal Sciences dashboard with charts of website attacks"
 media:
   - src: /images/case-studies/signal-sciences-dashboard.png
     display: scroll
 ---
 
-As Signal Sciences scaled to hundreds of enterprise customers ahead of its $825M acquisition, I owned the platform's core functionality and evolved it to meet enterprise needs.
-
-- Prepared platform for 40,000 apps monitoring 2 trillion requests/month
-- Redesigned dashboard and navigation for large, complex enterprise instances
-- Added roles, permissions, authentication methods, and IDP integrations
-- Reduced support tickets by 12% and improved sales conversion
-
-
+Signal Sciences protects websites and apps from attack. As an early product and design leader, I redesigned the dashboard and added the account controls that larger customers needed.

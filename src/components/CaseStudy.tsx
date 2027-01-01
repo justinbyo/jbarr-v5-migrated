@@ -9,18 +9,21 @@ export default function CaseStudy({ study }: CaseStudyProps) {
   return (
     <article className="case-study">
       <div className="case-study--content">
-        <h3>{study.title}</h3>
         <p className="case-study--employer">{study.employer}</p>
+        <h3>{study.title}</h3>
         <p>{study.paragraph}</p>
-        <ul>
-          {study.bullets.map((bullet, i) => (
-            <li key={i}>{bullet}</li>
-          ))}
-        </ul>
+        {study.bullets.length > 0 && (
+          <ul>
+            {study.bullets.map((bullet, i) => (
+              <li key={i}>{bullet}</li>
+            ))}
+          </ul>
+        )}
+        {study.result && <p className="case-study--result">{study.result}</p>}
       </div>
       <div className="case-study--media">
         {study.media.length > 0 ? (
-          <CaseStudyMedia media={study.media} alt={study.title} />
+          <CaseStudyMedia media={study.media} alt={study.alt ?? study.title} />
         ) : (
           <div className="case-study--placeholder" />
         )}

@@ -975,7 +975,7 @@ section.about--with-photo {
   align-items: center;
   display: grid;
   gap: 40px 56px;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
 }
 
 .about--photo {
@@ -1080,6 +1080,10 @@ section.contact {
 }
 
 @media (max-width: 580px) {
+  section.about--with-photo {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
   .teams--list {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }

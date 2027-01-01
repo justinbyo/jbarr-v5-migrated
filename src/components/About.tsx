@@ -19,10 +19,7 @@ export default function About() {
           I started out designing and coding websites in Los Angeles, then moved into product. I
           still do all three, now with AI tools, so ideas turn into working prototypes fast.
         </p>
-        <p>
-          I studied urban and environmental policy at Occidental College, and I care about the
-          services people rely on every day. I also teach and mentor, including at UCLA.
-        </p>
+        <p>I also teach and mentor, including at UCLA.</p>
         <p>I live in Los Angeles and work with teams here and remotely.</p>
       </div>
     </section>

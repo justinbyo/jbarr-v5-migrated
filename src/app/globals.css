@@ -980,7 +980,7 @@ section.about--with-photo {
 
 .about--photo {
   aspect-ratio: 1 / 1;
-  border: var(--border-x-small) solid var(--color-text);
+  border: var(--border-small) solid var(--color-text);
   margin-bottom: 0;
   max-width: 420px;
   object-fit: cover;

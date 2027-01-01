@@ -1,25 +1,27 @@
 import Header from "@/components/Header";
 import Hero from "@/components/Hero";
-import About from "@/components/About";
-import CTA from "@/components/CTA";
+import TrackRecord from "@/components/TrackRecord";
+import Services from "@/components/Services";
 import CaseStudies from "@/components/CaseStudies";
-import Footnotes from "@/components/Footnotes";
+import Process from "@/components/Process";
+import About from "@/components/About";
+import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
 
 export default function Home() {
   return (
-    <>
+    <div className="home">
       <Header />
       <main>
         <Hero />
+        <TrackRecord />
+        <Services />
+        <CaseStudies />
+        <Process />
         <About />
-        <CTA />
       </main>
-      <CaseStudies />
-      <p className="location-tagline">Made in sunny Los Angeles, where I work remotely 🌴</p>
-      {/* <Footer /> */}
-      {/* <Footnotes /> */}
-      <CTA />
-    </>
+      <Contact />
+      <Footer />
+    </div>
   );
 }

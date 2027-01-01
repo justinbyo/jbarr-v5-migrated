@@ -858,7 +858,8 @@ section.services {
 
 .services--intro {
   margin: 14px 0 40px;
-  max-width: 640px;
+  max-width: 700px;
+  text-wrap: pretty;
 }
 
 .services--list {
@@ -924,24 +925,6 @@ section.services {
   padding-top: 18px;
 }
 
-.services--build {
-  border-top: var(--border-small) solid var(--color-text);
-  margin-top: 48px;
-  padding-top: 24px;
-}
-
-.services--build p {
-  margin-top: 10px;
-  max-width: 700px;
-}
-
-.services--build h3 {
-  font-family: "Lato", sans-serif;
-  font-size: 1.5rem;
-  font-weight: 900;
-  line-height: 1.25;
-}
-
 /* Case studies (cards are styled above) */
 section.case-studies {
   max-width: 1120px;
@@ -964,7 +947,8 @@ section.process {
 .process--list {
   display: grid;
   gap: 32px;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  /* Capped at two columns, like the service cards */
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, max(280px, 34%)), 1fr));
   margin-top: 32px;
 }
 
@@ -1088,6 +1072,12 @@ section.contact {
   margin: 0 auto;
   max-width: 1120px;
   padding: 18px 24px;
+}
+
+.site-footer--links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 24px;
 }
 
 .site-footer a {

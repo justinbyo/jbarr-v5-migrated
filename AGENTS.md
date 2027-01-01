@@ -25,11 +25,11 @@ No test framework is configured.
 | Header (site name, theme toggle, nav) | `Header.tsx` | |
 | Hero (the page's only `<h1>`) | `Hero.tsx` | |
 | Teams I've worked with | `Teams.tsx` | `#teams` |
-| Four ways to work together | `Services.tsx` | `#services` |
+| What I offer | `Services.tsx` | `#services` |
 | Work I've led | `CaseStudies.tsx`, `CaseStudy.tsx` | `#work` |
 | How it works | `Process.tsx` | |
 | Product, design and code in one person | `About.tsx` | `#about` |
-| Tell me what's stuck | `Contact.tsx` | `#contact` |
+| Let's work together | `Contact.tsx` | `#contact` |
 | Footer | `Footer.tsx` | |
 
 Repeated content (teams, services, steps) lives in an array at the top of its component. `About.tsx` shows `public/images/justin.jpg` if that file exists at build time, and a single text column if not. `Header.tsx` has a `portfolio` variant with the Resumé link instead of the nav. `CTA.tsx` and `Footnotes.tsx` are currently unused, but `/portfolio` uses the `section.cta` styles.

@@ -3,7 +3,7 @@ title: "Helping a startup grow from dozens of customers to hundreds"
 employer: "Signal Sciences, acquired by Fastly"
 order: 4
 visible: true
-result: "Support tickets fell 12%, and the company sold for $825 million."
+result: "The company grew its enterprise business and sold for $825 million."
 alt: "Signal Sciences dashboard with charts of website attacks"
 media:
   - src: /images/case-studies/signal-sciences-dashboard.png

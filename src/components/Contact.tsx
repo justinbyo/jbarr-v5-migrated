@@ -2,9 +2,9 @@ export default function Contact() {
   return (
     <section className="contact" id="contact">
       <div className="contact--inner">
-        <h2 className="contact--heading">Tell me what&rsquo;s stuck</h2>
+        <h2 className="contact--heading">Let&rsquo;s work together</h2>
         <p className="contact--intro">
-          A few sentences is plenty. I read every email myself and reply within a few days.
+          Reach out and I&rsquo;ll reply within a few days.
         </p>
         <div className="contact--actions">
           <a

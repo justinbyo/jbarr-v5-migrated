@@ -65,9 +65,9 @@ export default function Services() {
   return (
     <section className="services" id="services">
       <div className="services--inner">
-        <h2 className="section--heading">Four ways to work together</h2>
+        <h2 className="section--heading">What I offer</h2>
         <p className="services--intro">
-          Start small. If the first project earns its keep, we do the next one.
+          I can work on my own or alongside your developers, from design through launch.
         </p>
         <ul className="services--list">
           {SERVICES.map((service) => (
@@ -85,14 +85,6 @@ export default function Services() {
             </li>
           ))}
         </ul>
-        <div className="services--build">
-          <h3>Ready to build the real thing?</h3>
-          <p>For a smaller website or app, I can design and build the finished product myself.</p>
-          <p>
-            For something bigger, I&rsquo;ll work with your developers or agency from design
-            through launch.
-          </p>
-        </div>
       </div>
     </section>
   );

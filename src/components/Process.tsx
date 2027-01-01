@@ -5,19 +5,23 @@ interface Step {
 
 const STEPS: Step[] = [
   {
-    title: "You email me",
+    title: "Reach out",
     description:
-      "Tell me what’s stuck and what you’ve tried. If I’m not the right person, I’ll say so.",
+      "Tell me about the problem you’re trying to solve and what you’ve tried. If I’m not the right person, I’ll say so.",
   },
   {
-    title: "You get a one-page plan",
+    title: "You get a plan and proposal",
     description:
       "If it’s a fit, we’ll set up a call. Then I’ll write up what you’ll get, when, and what it costs.",
   },
   {
-    title: "You see work early",
+    title: "Early and regular communication",
+    description: "I share work as it happens, in the channels you use.",
+  },
+  {
+    title: "Delivery",
     description:
-      "I share work as it happens, so you can change direction while it’s still cheap.",
+      "You get the finished work, plus the files, notes and walkthrough your team needs to take it from there.",
   },
 ];
 

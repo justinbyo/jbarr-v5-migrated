@@ -10,15 +10,15 @@ export default function Hero() {
         figure out the right solution. Then I design and build it.
       </p>
       <p className="hero--intro">
-        I&rsquo;ve done it for GitHub&rsquo;s 180 million users, for Nissan, and for a security
-        startup that sold for $825 million.
+        I&rsquo;ve done it for GitHub&rsquo;s 180 million users, for Nissan&rsquo;s research lab,
+        and for a security startup that sold for $825 million.
       </p>
       <div className="hero--actions">
         <a href="#contact" className="action action--primary">
           Tell me about your project
         </a>
-        <a href="#services" className="action action--secondary">
-          See what I do
+        <a href="#work" className="action action--secondary">
+          See my past work
         </a>
       </div>
     </section>

@@ -39,8 +39,11 @@ export default function Header({ variant }: { variant?: "portfolio" }) {
           <a href="#services">Services</a>
           <a href="#work">Work</a>
           <a href="#about">About</a>
-          <a href="#contact" className="site-nav--contact">
-            Get in touch
+          <a
+            href="mailto:justin@jbarr.co?subject=Project%20for%20Justin"
+            className="site-nav--contact"
+          >
+            Email me
           </a>
         </nav>
       </div>

@@ -16,12 +16,13 @@ const STEPS: Step[] = [
   },
   {
     title: "Early and regular communication",
-    description: "I share work as it happens, in the channels you use.",
+    description:
+      "I share work as it happens and get feedback, in the channels you use.",
   },
   {
     title: "Delivery",
     description:
-      "You get the finished work, plus the files, notes, and walkthrough your team needs to take it from there.",
+      "You get the finished work, plus the files, notes, and walkthrough your team needs for handoff.",
   },
 ];
 

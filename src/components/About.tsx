@@ -14,7 +14,7 @@ export default function About() {
         <img className="about--photo" src={assetPath(PHOTO)} alt="Justin Barr Young" />
       )}
       <div className="about--content">
-        <h2 className="section--heading">Product, design, and code in one person</h2>
+        <h2 className="section--heading">About me</h2>
         <p>
           I started out designing and coding web apps in Los Angeles, then moved into product. I
           still do all three, now with AI tools, so ideas turn into working prototypes fast.

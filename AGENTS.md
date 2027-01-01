@@ -28,7 +28,7 @@ No test framework is configured.
 | What I offer | `Services.tsx` | `#services` |
 | Work I've led | `CaseStudies.tsx`, `CaseStudy.tsx` | `#work` |
 | How it works | `Process.tsx` | |
-| Product, design, and code in one person | `About.tsx` | `#about` |
+| About me | `About.tsx` | `#about` |
 | Let's work together | `Contact.tsx` | `#contact` |
 | Footer | `Footer.tsx` | |
 

@@ -981,6 +981,7 @@ section.about--with-photo {
 .about--photo {
   aspect-ratio: 1 / 1;
   border: var(--border-small) solid var(--color-text);
+  box-shadow: var(--border-big) var(--border-big) 0 var(--case-study-shadow);
   margin-bottom: 0;
   max-width: 420px;
   object-fit: cover;

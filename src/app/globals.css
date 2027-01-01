@@ -113,6 +113,7 @@ table {
   --contact-bg: var(--orange);
   --contact-text: var(--black);
   --contact-button-text: #ffffff;
+  --contact-hover: var(--white);
   --footer-bg: var(--black);
   --footer-text: #ffffff;
   --case-study-border: var(--black);
@@ -662,8 +663,7 @@ sup a {
 }
 
 .home a:hover {
-  text-decoration: underline;
-  text-underline-offset: 4px;
+  color: var(--color-link-hover);
 }
 
 .home a:focus-visible,
@@ -697,15 +697,33 @@ sup a {
   color: var(--cta-email-text);
 }
 
+.home .action--primary:hover {
+  background-color: var(--cta-email-hover-bg);
+  border-color: var(--cta-email-hover-border);
+  color: var(--cta-email-hover-text);
+}
+
 .home .action--secondary {
   border-color: var(--cta-linkedin-border);
   color: var(--cta-linkedin-text);
+}
+
+.home .action--secondary:hover {
+  border-color: var(--cta-linkedin-hover-border);
+  color: var(--cta-linkedin-hover-text);
 }
 
 .home .action--contact {
   background-color: var(--contact-text);
   border-color: var(--contact-text);
   color: var(--contact-button-text);
+}
+
+/* Orange would disappear on the orange band, so hovers go white here */
+.home .action--contact:hover {
+  background-color: var(--contact-hover);
+  border-color: var(--contact-hover);
+  color: var(--contact-text);
 }
 
 /* Header */
@@ -752,6 +770,11 @@ header.site-header {
   border: var(--border-x-small) solid var(--color-text);
   font-weight: 700;
   padding: 9px 16px;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.home .site-nav--contact:hover {
+  border-color: var(--color-primary);
 }
 
 /* Hero */
@@ -1048,6 +1071,10 @@ section.contact {
   padding: 10px 0;
   text-decoration: underline;
   text-underline-offset: 4px;
+}
+
+.home .contact--email:hover {
+  color: var(--contact-hover);
 }
 
 /* Footer */

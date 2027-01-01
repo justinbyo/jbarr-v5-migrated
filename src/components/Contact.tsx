@@ -13,9 +13,6 @@ export default function Contact() {
           >
             Email me
           </a>
-          <a href="mailto:justin@jbarr.co" className="contact--email">
-            justin@jbarr.co
-          </a>
         </div>
       </div>
     </section>

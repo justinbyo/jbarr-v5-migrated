@@ -107,7 +107,9 @@ table {
   --color-border-subtle: #c4c8cc;
   --color-focus: var(--teal);
   --services-bg: var(--light-blue);
+  /* Cards stay white with dark text in both themes */
   --service-bg: #ffffff;
+  --service-text: var(--black);
   --service-border: var(--black);
   --service-shadow: var(--black);
   --contact-bg: var(--orange);
@@ -145,8 +147,6 @@ table {
   --color-border-subtle: #444c56;
   --color-focus: var(--light-blue);
   --services-bg: var(--dark-blue);
-  --service-bg: var(--color-bg);
-  --service-border: var(--white);
   --service-shadow: var(--pink);
   --case-study-border: var(--white);
   --case-study-bg: var(--color-bg);
@@ -870,6 +870,7 @@ section.services {
   background-color: var(--service-bg);
   border: var(--border-x-small) solid var(--service-border);
   box-shadow: var(--border-big) var(--border-big) 0 var(--service-shadow);
+  color: var(--service-text);
   display: flex;
   flex-direction: column;
   padding: 30px;

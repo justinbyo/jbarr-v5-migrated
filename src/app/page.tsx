@@ -1,6 +1,6 @@
 import Header from "@/components/Header";
 import Hero from "@/components/Hero";
-import TrackRecord from "@/components/TrackRecord";
+import Teams from "@/components/Teams";
 import Services from "@/components/Services";
 import CaseStudies from "@/components/CaseStudies";
 import Process from "@/components/Process";
@@ -14,7 +14,7 @@ export default function Home() {
       <Header />
       <main>
         <Hero />
-        <TrackRecord />
+        <Teams />
         <Services />
         <CaseStudies />
         <Process />

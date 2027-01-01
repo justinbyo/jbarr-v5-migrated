@@ -1,7 +1,7 @@
 export default function Hero() {
   return (
     <section className="hero">
-      <p className="hero--greeting">Hey, I&rsquo;m Justin.</p>
+      <p className="hero--greeting">Hey, I&rsquo;m Justin ✌️</p>
       <h1 className="hero--headline">
         I make the apps and websites people depend on easier to use.
       </h1>

@@ -3,9 +3,6 @@ export default function Contact() {
     <section className="contact" id="contact">
       <div className="contact--inner">
         <h2 className="contact--heading">Let&rsquo;s work together</h2>
-        <p className="contact--intro">
-          Reach out and I&rsquo;ll reply within a few days.
-        </p>
         <div className="contact--actions">
           <a
             href="mailto:justin@jbarr.co?subject=Project%20for%20Justin"

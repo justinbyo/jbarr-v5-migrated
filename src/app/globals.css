@@ -74,6 +74,9 @@ table {
   --light-orange: #ffd79c;
   --orange: #ff9900;
   --dark-orange: #c94f00;
+  --light-blue: #c8f3ff;
+  --dark-blue: #1a3a4a;
+  --teal: #0b6e8a;
 
   /* Spacing & borders */
   --border-x-small: 1px;
@@ -101,9 +104,22 @@ table {
   --cta-linkedin-text: var(--black);
   --cta-linkedin-hover-border: var(--color-primary);
   --cta-linkedin-hover-text: var(--color-primary);
-  --case-study-border: var(--color-text-muted);
+  --color-border-subtle: #c4c8cc;
+  --color-focus: var(--teal);
+  --services-bg: var(--light-blue);
+  /* Cards stay white with dark text in both themes */
+  --service-bg: #ffffff;
+  --service-text: var(--black);
+  --service-border: var(--black);
+  --service-shadow: var(--black);
+  --contact-bg: var(--orange);
+  --contact-text: var(--black);
+  --contact-hover: var(--white);
+  --footer-bg: var(--black);
+  --footer-text: #ffffff;
+  --case-study-border: var(--black);
   --case-study-bg: #ffffff;
-  --case-study-media-bg: #c9f3fe;
+  --case-study-media-bg: var(--light-blue);
   --case-study-shadow: rgba(0, 0, 0, 0.3);
   --portfolio-media-border: var(--color-text-muted);
 }
@@ -127,6 +143,10 @@ table {
   --cta-linkedin-text: var(--white);
   --cta-linkedin-hover-border: var(--color-primary);
   --cta-linkedin-hover-text: var(--color-primary);
+  --color-border-subtle: #444c56;
+  --color-focus: var(--light-blue);
+  --services-bg: var(--dark-blue);
+  --service-shadow: var(--pink);
   --case-study-border: var(--white);
   --case-study-bg: var(--color-bg);
   --case-study-media-bg: var(--white);
@@ -163,10 +183,6 @@ section.navigation {
   align-items: center;
   gap: 12px;
   flex-shrink: 0;
-}
-
-section.hero {
-  margin-top: var(--margin-big);
 }
 
 img {
@@ -230,29 +246,13 @@ section.cta .cta--next:hover .cta--next-arrow {
 }
 
 /* Case Studies */
-section.case-studies {
-  margin: 0 auto;
-  max-width: none;
-  padding: var(--margin-medium);
-}
-
-.location-tagline {
-  text-align: center;
-  margin: 0;
-}
-
 .case-study {
   background-color: var(--case-study-bg);
   border: var(--border-x-small) solid var(--case-study-border);
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 0;
-  margin-bottom: var(--margin-medium);
   position:relative;
-}
-
-.case-study:last-of-type {
-  margin-bottom: 0;
 }
 
 .case-study::after{
@@ -267,27 +267,37 @@ section.case-studies {
 }
 
 .case-study--content {
-  padding: var(--margin-small);
+  padding: 36px 32px;
 }
 
 .case-study--content h3 {
-  font-family: "Lato";
+  font-family: "Lato", sans-serif;
   font-weight: 900;
-  font-size: 1.25rem;
-  margin-bottom: 0.5rem;
-}
-
-.case-study--employer {
-  color: var(--color-text-muted);
-  font-family: "Lato";
-  font-size: 0.875rem;
-  font-weight: 700;
-  margin-bottom: 1rem;
+  font-size: 1.75rem;
+  line-height: 1.2;
+  margin-bottom: 14px;
 }
 
 .case-study--content p {
+  font-size: 1.125rem;
+  line-height: 1.6;
+  margin-bottom: 14px;
+}
+
+.case-study--content p:last-child {
+  margin-bottom: 0;
+}
+
+.case-study--content .case-study--employer {
+  color: var(--color-text-muted);
+  font-family: "Lato", sans-serif;
   font-size: 1rem;
-  margin-bottom: 1rem;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.case-study--content .case-study--result {
+  font-weight: 700;
 }
 
 .case-study--content ul {
@@ -308,7 +318,7 @@ section.case-studies {
   justify-content: center;
   background-color: var(--case-study-media-bg);
   min-height: 200px;
-  padding: var(--margin-small);
+  padding: 32px;
   overflow: hidden;
   position: relative;
 }
@@ -389,6 +399,14 @@ section.case-studies {
   transition: background-color 0.3s ease, border-color 0.3s ease;
   box-shadow: 0 0 2px rgba(0, 0, 0, 0.4);
   pointer-events: auto;
+  position: relative;
+}
+
+/* Larger invisible tap area around each dot */
+.case-study--carousel-dot::after {
+  content: "";
+  inset: -18px -4px;
+  position: absolute;
 }
 
 .case-study--carousel-dot[data-active="true"] {
@@ -410,9 +428,9 @@ section.case-studies {
 /* Scroll image (tall image pans upward within frame) */
 .case-study--scroll-container {
   position: absolute;
-  top: var(--margin-small);
-  left: var(--margin-small);
-  right: var(--margin-small);
+  top: 32px;
+  left: 32px;
+  right: 32px;
   bottom: 0;
   overflow: hidden;
   box-shadow: 2px 2px 2px rgb(0 0 0 / 0.25);
@@ -442,47 +460,6 @@ section.footnotes strong {
   font-weight: 700;
 }
 
-/* Footer */
-footer {
-  padding: 0;
-}
-
-section.footer {
-  border: var(--border-small) dashed var(--color-secondary);
-  padding-top: var(--margin-small);
-  padding-bottom: var(--margin-small);
-}
-
-section.footer p,
-section.footer li {
-  margin-bottom: 0.75rem;
-}
-
-section.footer p {
-  font-family: "Noto Serif";
-  font-weight: 400;
-  font-size: 1.1rem;
-}
-
-section.footer li {
-  font-family: "Lato";
-  font-size: 1rem;
-  font-weight: 700;
-}
-
-section.footer li span {
-  color: var(--color-primary);
-}
-
-section.footer a {
-  border-bottom: 2px solid var(--color-primary);
-  font-weight: 700;
-}
-
-section.footer a:hover {
-  color: var(--color-primary);
-}
-
 section.footnotes p a {
   border-bottom-width: 1px;
   color: var(--color-text-muted);
@@ -498,6 +475,17 @@ h1 {
   font-family: "Lato";
   font-weight: 900;
   font-size: 1rem;
+}
+
+.site-name {
+  font-family: "Lato";
+  font-weight: 900;
+  font-size: 1rem;
+}
+
+.site-name span {
+  color: var(--color-text-muted);
+  font-weight: 500;
 }
 
 h1 span {
@@ -517,20 +505,6 @@ p {
   font-size: 1.25rem;
   font-weight: 400;
   line-height: 1.65;
-}
-
-p.strong {
-  font-family: "Lato";
-  font-weight: 900;
-  font-size: 3rem;
-  line-height: 1;
-  margin-bottom: var(--margin-small);
-}
-
-p.subtitle {
-  font-family: "Noto Serif";
-  font-size: 1.5rem;
-  margin-bottom: var(--margin-small);
 }
 
 a {
@@ -625,10 +599,6 @@ sup a {
 
 /* Responsive - Mobile */
 @media (max-width: 767px) {
-  section.hero {
-    margin-top: var(--margin-medium);
-  }
-
   h2 {
     font-size: 1rem;
     line-height: 1.75;
@@ -637,30 +607,6 @@ sup a {
   p {
     font-size: 1rem;
     line-height: 1.75;
-  }
-
-  p.strong {
-    font-size: 1.875rem;
-  }
-
-  p.subtitle {
-    font-family: "Noto Serif";
-    font-size: 1rem;
-    line-height: 1.75;
-    margin-bottom: var(--margin-small);
-  }
-
-  section.case-studies {
-    padding: var(--margin-medium) 20px;
-  }
-
-  .case-study {
-    grid-template-columns: 1fr;
-  }
-
-  .case-study--media {
-    min-height: 200px;
-    order: -1;
   }
 }
 
@@ -679,6 +625,487 @@ sup a {
 
   section.cta .cta--email {
     margin-bottom: var(--margin-small);
+  }
+}
+
+/* Home page */
+/* -------------------------------------------------- */
+
+/* Below this width a case study's two columns no longer fit, so text stacks above media */
+@media (max-width: 889px) {
+  .case-study {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* The panning image is absolutely positioned, so the stacked frame needs its own height */
+  .case-study--media:has(.case-study--scroll-container) {
+    aspect-ratio: 16 / 10;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html:has(.home) {
+    scroll-behavior: smooth;
+  }
+}
+
+.home p,
+.home li {
+  font-size: 1.125rem;
+  line-height: 1.6;
+}
+
+.home a {
+  border-bottom: 0;
+  color: inherit;
+  font-weight: inherit;
+}
+
+.home a:hover {
+  color: var(--color-link-hover);
+}
+
+.home a:focus-visible,
+.home button:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 3px;
+}
+
+.home .section--heading {
+  display: block;
+  font-family: "Lato", sans-serif;
+  font-size: 2.5rem;
+  font-weight: 900;
+  letter-spacing: -0.01em;
+  line-height: 1.15;
+}
+
+/* Buttons */
+.home .action {
+  border: var(--border-small) solid;
+  font-family: "Lato", sans-serif;
+  font-size: 1.125rem;
+  font-weight: 700;
+  line-height: 1.6;
+  padding: 20px 28px;
+}
+
+.home .action--primary {
+  background-color: var(--cta-email-bg);
+  border-color: var(--cta-email-border);
+  color: var(--cta-email-text);
+}
+
+.home .action--primary:hover {
+  background-color: var(--cta-email-hover-bg);
+  border-color: var(--cta-email-hover-border);
+  color: var(--cta-email-hover-text);
+}
+
+.home .action--secondary {
+  border-color: var(--cta-linkedin-border);
+  color: var(--cta-linkedin-text);
+}
+
+.home .action--secondary:hover {
+  border-color: var(--cta-linkedin-hover-border);
+  color: var(--cta-linkedin-hover-text);
+}
+
+.home .action--contact {
+  border-color: var(--contact-text);
+  color: var(--contact-text);
+}
+
+/* Orange would disappear on the orange band, so this hover goes white */
+.home .action--contact:hover {
+  border-color: var(--contact-hover);
+  color: var(--contact-hover);
+}
+
+/* Header */
+header.site-header {
+  border-bottom-color: var(--color-text);
+}
+
+.site-header--inner {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  margin: 0 auto;
+  max-width: 1120px;
+  padding: 14px 24px;
+}
+
+.site-header .site-name {
+  line-height: 1.6;
+}
+
+.site-header .theme-toggle {
+  min-height: 44px;
+  min-width: 44px;
+  justify-content: center;
+}
+
+.site-nav {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  font-family: "Lato", sans-serif;
+  font-size: 1rem;
+  gap: 0 24px;
+  line-height: 1.6;
+  margin-left: auto;
+}
+
+.site-nav a {
+  padding: 10px 0;
+}
+
+.home .site-nav--contact {
+  border: var(--border-x-small) solid var(--color-text);
+  font-weight: 700;
+  padding: 9px 16px;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.home .site-nav--contact:hover {
+  border-color: var(--color-primary);
+}
+
+/* Hero */
+section.hero {
+  max-width: 1120px;
+  padding: 88px 24px 96px;
+}
+
+.home .hero--greeting {
+  font-family: "Lato", sans-serif;
+  font-size: clamp(1.5rem, 2.4vw, 1.875rem);
+  font-weight: 700;
+  line-height: 1.3;
+  margin-bottom: 16px;
+}
+
+.hero--headline {
+  font-family: "Lato", sans-serif;
+  font-size: clamp(2.25rem, 5.2vw, 4rem);
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  max-width: 980px;
+  text-wrap: balance;
+}
+
+.home .hero--intro {
+  font-size: 1.3125rem;
+  margin-top: 18px;
+  max-width: 700px;
+  text-wrap: pretty;
+}
+
+.home .hero--headline + .hero--intro {
+  margin-top: 28px;
+}
+
+.hero--actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  margin-top: 40px;
+}
+
+/* Teams */
+section.teams {
+  max-width: 1120px;
+  padding: 0 24px 96px;
+}
+
+.teams--list {
+  border-top: var(--border-small) solid var(--color-text);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-top: 24px;
+}
+
+.home .teams--list li {
+  align-items: center;
+  border-bottom: var(--border-x-small) solid var(--color-border-subtle);
+  display: flex;
+  font-family: "Lato", sans-serif;
+  font-size: clamp(1.25rem, 2.5vw, 1.875rem);
+  font-weight: 900;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+  padding: 28px 16px 28px 0;
+}
+
+/* Services */
+section.services {
+  background-color: var(--services-bg);
+  border-bottom: var(--border-x-small) solid var(--color-text);
+  border-top: var(--border-x-small) solid var(--color-text);
+  max-width: none;
+  padding: 0;
+}
+
+.services--inner {
+  margin: 0 auto;
+  max-width: 1120px;
+  padding: 80px 24px 88px;
+}
+
+.services--intro {
+  margin: 14px 0 40px;
+  max-width: 700px;
+  text-wrap: pretty;
+}
+
+.services--list {
+  display: grid;
+  gap: 28px;
+  /* The 34% floor caps this at two columns, so four cards never leave one alone */
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, max(300px, 34%)), 1fr));
+}
+
+.service {
+  background-color: var(--service-bg);
+  border: var(--border-x-small) solid var(--service-border);
+  box-shadow: var(--border-big) var(--border-big) 0 var(--service-shadow);
+  color: var(--service-text);
+  display: flex;
+  flex-direction: column;
+  padding: 30px;
+}
+
+.service--quote {
+  font-style: italic;
+  min-height: 58px;
+}
+
+.service h3 {
+  font-family: "Lato", sans-serif;
+  font-size: 1.75rem;
+  font-weight: 900;
+  line-height: 1.2;
+  margin-top: 20px;
+}
+
+.service--description {
+  margin: 10px 0 18px;
+}
+
+.home .service--label {
+  font-family: "Lato", sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.service--deliverables {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  list-style: disc;
+  margin-bottom: 28px;
+  padding-left: 20px;
+}
+
+.home .service--deliverables li {
+  font-size: 1rem;
+}
+
+.home .service--timing {
+  border-top: var(--border-x-small) solid var(--service-border);
+  font-family: "Lato", sans-serif;
+  font-weight: 700;
+  line-height: 1.4;
+  margin-top: auto;
+  padding-top: 18px;
+}
+
+/* Case studies (cards are styled above) */
+section.case-studies {
+  max-width: 1120px;
+  padding: 88px 24px 0;
+}
+
+.case-studies--list {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  margin-top: 36px;
+}
+
+/* How it works */
+section.process {
+  max-width: 1120px;
+  padding: 96px 24px 0;
+}
+
+.process--list {
+  display: grid;
+  gap: 32px;
+  /* Capped at two columns, like the service cards */
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, max(280px, 34%)), 1fr));
+  margin-top: 32px;
+}
+
+.process--step {
+  border-top: var(--border-small) solid var(--color-text);
+  padding-top: 18px;
+}
+
+.process--step h3 {
+  font-family: "Lato", sans-serif;
+  font-size: 1.375rem;
+  font-weight: 900;
+  line-height: 1.6;
+  margin-bottom: 8px;
+}
+
+/* About */
+section.about {
+  max-width: 1120px;
+  padding: 96px 24px;
+}
+
+section.about--with-photo {
+  align-items: center;
+  display: grid;
+  gap: 40px 56px;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+}
+
+.about--photo {
+  aspect-ratio: 1 / 1;
+  border: var(--border-small) solid var(--color-text);
+  box-shadow: var(--border-big) var(--border-big) 0 var(--case-study-shadow);
+  margin-bottom: 0;
+  max-width: 420px;
+  object-fit: cover;
+  width: 100%;
+}
+
+.about--content {
+  max-width: 700px;
+}
+
+.about--content p {
+  margin-top: 16px;
+}
+
+.about--content h2 + p {
+  margin-top: 20px;
+}
+
+/* Contact */
+section.contact {
+  --color-focus: var(--contact-text);
+  background-color: var(--contact-bg);
+  border-top: var(--border-x-small) solid var(--contact-text);
+  color: var(--contact-text);
+  max-width: none;
+  padding: 0;
+}
+
+.contact--inner {
+  margin: 0 auto;
+  max-width: 1120px;
+  padding: 80px 24px;
+}
+
+.contact--heading {
+  display: block;
+  font-family: "Lato", sans-serif;
+  font-size: clamp(2.125rem, 4.4vw, 3.25rem);
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  max-width: 760px;
+  text-wrap: balance;
+}
+
+.contact--actions {
+  display: flex;
+  margin-top: 32px;
+}
+
+/* Footer */
+.site-footer {
+  --color-focus: var(--light-blue);
+  background-color: var(--footer-bg);
+  color: var(--footer-text);
+  font-family: "Lato", sans-serif;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.site-footer--inner {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 24px;
+  justify-content: space-between;
+  margin: 0 auto;
+  max-width: 1120px;
+  padding: 18px 24px;
+}
+
+.site-footer--links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 24px;
+}
+
+.site-footer a {
+  padding: 10px 0;
+  text-decoration: underline;
+}
+
+/* Icon-only toggle, so the header still fits on one line at tablet widths */
+@media (max-width: 889px) {
+  .site-header .theme-toggle {
+    padding: 8px;
+  }
+
+  .site-header .theme-toggle--label {
+    display: none;
+  }
+}
+
+@media (max-width: 580px) {
+  section.about--with-photo {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .teams--list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .home .teams--list li {
+    padding: 20px 12px 20px 0;
+  }
+
+  /* Keep the rule full width when the last row has one name */
+  .teams--list li:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+
+  /* The nav gets its own line, with the toggle beside the site name */
+  .site-header--inner {
+    column-gap: 12px;
+  }
+
+  .site-header .theme-toggle {
+    margin-left: auto;
+  }
+
+  .site-nav {
+    margin-left: 0;
+    order: 1;
+    width: 100%;
   }
 }
 

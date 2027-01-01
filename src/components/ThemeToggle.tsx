@@ -22,7 +22,10 @@ export default function ThemeToggle() {
       className="theme-toggle"
       aria-label="Toggle dark mode"
     >
-      {dark ? "🌘" : "🌖"} {dark ? "Dark" : "Light"}
+      <span>
+        {dark ? "🌘" : "🌖"}{" "}
+        <span className="theme-toggle--label">{dark ? "Dark" : "Light"}</span>
+      </span>
     </button>
   );
 }

@@ -17,6 +17,10 @@ export interface CaseStudyData {
   media: MediaItem[];
   paragraph: string;
   bullets: string[];
+  /** One-line outcome, shown in bold after the body. */
+  result?: string;
+  /** Describes the media. Falls back to the title. */
+  alt?: string;
 }
 
 const CASE_STUDIES_DIR = path.join(process.cwd(), "content", "case-studies");
@@ -90,6 +94,8 @@ export function getCaseStudies(): CaseStudyData[] {
       media,
       paragraph: paragraphLines.join(" "),
       bullets,
+      result: data.result,
+      alt: data.alt,
     };
   });
 

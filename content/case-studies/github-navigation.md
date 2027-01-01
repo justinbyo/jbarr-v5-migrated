@@ -1,16 +1,13 @@
 ---
-title: "Redesigned Platform Navigation for 150M Developers"
+title: "Helping people find their way around a huge product"
 employer: "GitHub"
-order: 1
+order: 2
 visible: true
+result: "More than 95% of users were satisfied with the change."
+alt: "GitHub page with the redesigned navigation bar and account menu"
 media:
   - /images/case-studies/github-global-navigation.png
   - /images/case-studies/github-global-navigation-closeup.png
 ---
 
-GitHub's navigation couldn't scale: users got lost in the hierarchy, core features were buried in menus, and the UI wasn't accessible, responsive, or consistent from page-to-page. I led a cross-functional team to redesign the navigation from the ground up, introducing a two-level system that reflects GitHub's information architecture and meets platform goals.
-
-- Achieved >95% user satisfaction across 150M+ users
-- Exposed information architecture to enable vertical and horizontal navigation
-- Enabled integration of Copilot AI features across the platform
-- Accessible and optimized for scale and maintenance
+People got lost, and key features were buried in menus. I led the redesign of the navigation across the whole site, and made it work for every screen size and for people using assistive technology.

@@ -18,13 +18,27 @@ No test framework is configured.
 
 **Static export site** — `next.config.ts` sets `output: "export"` with unoptimized images, generating a fully static site for GitHub Pages hosting (CNAME: jbarr.co).
 
-**Single page** — `src/app/page.tsx` composes all sections in order: Header, Hero, About, CTA, Footer, Footnotes. All components are in `src/components/`.
+**Single page** — `src/app/page.tsx` composes the home page in order. All components are in `src/components/`:
 
-**Styling** — Hand-written CSS using custom properties in `src/app/globals.css` (not Tailwind utility classes). Includes a Meyer reset, semantic color variables for light/dark themes, and responsive breakpoints at 767px and 580px. Tailwind is imported but only used for its base layer — all visual styling is done with vanilla CSS.
+| Section | Component | Anchor |
+|---|---|---|
+| Header (site name, theme toggle, nav) | `Header.tsx` | |
+| Hero (the page's only `<h1>`) | `Hero.tsx` | |
+| Teams I've worked with | `Teams.tsx` | `#teams` |
+| What I offer | `Services.tsx` | `#services` |
+| Work I've led | `CaseStudies.tsx`, `CaseStudy.tsx` | `#work` |
+| How it works | `Process.tsx` | |
+| About me | `About.tsx` | `#about` |
+| Let's work together | `Contact.tsx` | `#contact` |
+| Footer | `Footer.tsx` | |
+
+Repeated content (teams, services, steps) lives in an array at the top of its component. `About.tsx` shows `public/images/justin.jpg` if that file exists at build time, and a single text column if not. `Header.tsx` has a `portfolio` variant with the Resumé link instead of the nav. The resumé URL lives in `src/lib/links.ts` and is shared with the footer. `CTA.tsx` and `Footnotes.tsx` are currently unused, but `/portfolio` uses the `section.cta` styles.
+
+**Styling** — Hand-written CSS using custom properties in `src/app/globals.css` (not Tailwind utility classes). Includes a Meyer reset, semantic color variables for light/dark themes, and responsive breakpoints at 889px (home page case studies stack, header toggle shows only its icon), 767px and 580px. The home page is wrapped in `.home`, and its styles override the global element rules (`section`, `h2`, `p`, `li`, `a`, `img`) without changing them, because `/portfolio` depends on those rules. Tailwind is imported but only used for its base layer — all visual styling is done with vanilla CSS.
 
 **Dark mode** — Two-part system:
 1. An inline blocking script in `layout.tsx` applies `.dark` class to `<html>` before first paint to prevent flash.
-2. `ThemeToggle.tsx` (the only client component) manages toggle state with `localStorage` and `classList.toggle("dark", ...)`.
+2. `ThemeToggle.tsx` manages toggle state with `localStorage` and `classList.toggle("dark", ...)`.
 
 Theme colors use semantic CSS custom properties defined in `:root` (light) and `:root.dark` (dark). Element selectors reference these variables once — no per-element dark overrides needed. To change a color in dark mode, edit only the `:root.dark` block.
 
@@ -36,53 +50,46 @@ Theme colors use semantic CSS custom properties defined in `:root` (light) and `
 
 Case studies support images (png/jpg), videos (mp4), and multi-item carousels with fade transitions.
 
-**Data model** — `src/lib/case-studies.ts` exports a `MediaItem` interface (`{ src: string; type: "image" | "video" }`). Each `CaseStudyData` has a `media: MediaItem[]` field. Type is auto-detected from file extension. The parser also supports the legacy `image: string` frontmatter field as a fallback.
+**Data model** — `src/lib/case-studies.ts` exports a `MediaItem` interface (`{ src: string; type: "image" | "video"; display?: "scroll" }`). Each `CaseStudyData` has a `media: MediaItem[]` field, plus optional `result` and `alt` strings. Type is auto-detected from file extension. The parser also supports the legacy `image: string` frontmatter field as a fallback.
 
-**Frontmatter format** — Case study markdown files use a `media:` YAML array:
+**Frontmatter format** — The body is one paragraph. `result` renders as a bold line after it, and `alt` describes the media (falls back to the title). Bullets (`- `) after the paragraph are still supported, and the list is only rendered if there are any. Use `display: scroll` for tall screenshots that should pan:
 ```yaml
+title: "Fixing a homepage people had complained about for years"
+employer: "GitHub"
+order: 5
+visible: true
+result: "More than 90% of the feedback was positive."
+alt: "GitHub homepage showing tasks, pull requests and issues"
 media:
-  - /images/case-studies/global-navigation.mp4
+  - src: /images/case-studies/dashboard.png
+    display: scroll
 ```
 
 **Components:**
-- `CaseStudyMedia.tsx` (client component) — Renders one of three modes:
+- `CaseStudyMedia.tsx` (client component) — Renders one of four modes:
   - **Single video** → `<video>` with hover-to-play (`mouseenter` plays, `mouseleave` pauses + resets to start). Attributes: `muted`, `playsInline`, `loop`, `preload="metadata"`.
   - **Single image** → plain `<img>`.
+  - **Single image with `display: scroll`** → Tall image that slowly pans up and down inside its frame. Only the one nearest the middle of the viewport moves. At 767px and below it is a plain full-height image.
   - **Multiple items** → Fade carousel (0.6s opacity transition, 4s auto-advance) with clickable dot indicators.
 - `CaseStudy.tsx` — Uses `<CaseStudyMedia>` when `study.media.length > 0`, otherwise renders a placeholder div.
 
-**CSS** — `.case-study--media` has `padding: var(--margin-small)` which governs media inset. Background uses `--case-study-media-bg` variable (light: `#c9f3fe`, dark: `#1a3a4a`). Carousel styles use `data-active` attributes for fade state.
+**CSS** — `.case-study--media` has `padding: 32px` which governs media inset (`.case-study--scroll-container` offsets match it). Background uses `--case-study-media-bg` variable (light: `--light-blue`, dark: `--white`). When the card stacks, text comes before media. Carousel styles use `data-active` attributes for fade state.
 
 **Assets go in** `public/images/case-studies/`. Served at `/images/case-studies/<filename>`.
 
 ### Current media assignments
 
-| Case study slug | Media | Status |
+| Order | Case study slug | Media |
 |---|---|---|
-| `github-navigation` | `global-navigation.mp4` | ⚠️ Needs re-encode (source is ~15MB) |
-| `github-home-dashboard` | `home-dashboard-video.mp4` | ⚠️ Needs re-encode (source is ~116MB) |
-| `primer-design-system` | `primer-1.png`, `primer-2.png` (carousel) | ✅ Ready |
-| All other case studies | No media (placeholder shown) | — |
+| 1 | `nissan-car-sharing` | `nissan-1.png`, `nissan-2.png` (carousel) |
+| 2 | `github-navigation` | `github-global-navigation.png`, `github-global-navigation-closeup.png` (carousel) |
+| 3 | `github-signup-flow` | `github-sign-up.png` |
+| 4 | `signal-sciences-navigation` | `signal-sciences-dashboard.png` (scroll) |
+| 5 | `github-home-dashboard` | `dashboard.png` (scroll) |
+| 6 | `github-onboarding` | `github-new-user-dashboard.png` (scroll) |
+| 7 | `primer-design-system` | `primer-1.png`, `primer-2.png` (carousel) |
 
-### TODO: Re-encode mp4 videos before committing
-
-The raw mp4s are too large for GitHub Pages. They exist in the repo-root `images/` folder but have **not been committed** — only the copies in `public/images/case-studies/` are referenced. Before committing, re-encode with ffmpeg:
-
-```bash
-ffmpeg -i images/global-navigation.mp4 \
-  -vcodec libx264 -crf 28 -preset slow \
-  -vf "scale=1200:-2" -an -movflags +faststart \
-  public/images/case-studies/global-navigation.mp4
-
-ffmpeg -i images/home-dashboard-video.mp4 \
-  -vcodec libx264 -crf 28 -preset slow \
-  -vf "scale=1200:-2" -an -movflags +faststart \
-  public/images/case-studies/home-dashboard-video.mp4
-```
-
-Key flags: `-crf 28` (quality, lower = bigger), `-scale=1200:-2` (2× retina for ~600px render), `-an` (strip audio), `-movflags +faststart` (streaming-friendly). Target **1–5MB** per video. Adjust `-crf` (23–32 range) if quality is too low or file is still too large.
-
-After re-encoding, the frontmatter paths already point to the correct locations — no code changes needed.
+`github-pr-dashboard` and `signal-sciences-attack-timeline` are hidden (`visible: false`).
 
 ## Portfolio section
 
@@ -128,21 +135,19 @@ Body text with **bold** and lists.
 
 ## Key conventions
 
-- All color values used by elements should reference `--color-*` or `--cta-*` semantic variables, never raw hex values. Raw palette tokens (`--blue`, `--orange`, etc.) are only used inside variable definitions.
+- All color values used by elements should reference semantic variables (`--color-*`, `--cta-*`, `--services-*`, `--service-*`, `--contact-*`, `--footer-*`, `--case-study-*`), never raw hex values. Raw palette tokens (`--blue`, `--orange`, etc.) are only used inside variable definitions.
 - The `.dark` class is applied to the `<html>` element. The CSS selector is `:root.dark`.
-- Two client components exist: `ThemeToggle.tsx` (theme switching) and `CaseStudyMedia.tsx` (video hover-play and carousel). Everything else is a server component.
+- Three client components exist: `ThemeToggle.tsx` (theme switching), `CaseStudyMedia.tsx` (video hover-play, panning images and carousel) and `PortfolioNav.tsx` (active nav state). Everything else is a server component.
 
 ## Deployment
 
-The `gh-pages` branch is the deploy branch. `public/` contains `.nojekyll` and a `CNAME` file. Legacy files (`index.html`, `main.css`, `docs/`, `images/`) exist at the repo root from a previous version of the site.
+Pushing to `main` runs `.github/workflows/deploy.yml`, which builds the static export and deploys `out/` to GitHub Pages at the root of jbarr.co. `public/` contains `.nojekyll` and a `CNAME` file. Legacy files (`index.html`, `main.css`) exist at the repo root from a previous version of the site.
 
-### GitHub Pages subpath / basePath
+### basePath
 
-The site deploys as a **project site** at `https://justinbyo.github.io/jbarr-v5-migrated/` (not at the root). To ensure static assets resolve correctly under this subpath:
+The site is served from the domain root, so the workflow does **not** set `NEXT_PUBLIC_BASE_PATH`. Support for a subpath is still in place if it is ever needed:
 
-- `NEXT_PUBLIC_BASE_PATH=/jbarr-v5-migrated` is set in `.github/workflows/deploy.yml` during the build step.
-- `next.config.ts` reads this env var and sets both `basePath` and `assetPrefix`.
-- The helper `src/lib/assetPath.ts` prefixes root-relative asset paths (`/images/…`) with the base path. It is used in `CaseStudyMedia.tsx` and `layout.tsx`.
-- **Local dev** (`npm run dev`) leaves `NEXT_PUBLIC_BASE_PATH` unset, so the helper is a no-op and assets resolve from `/` as expected.
+- `next.config.ts` reads `NEXT_PUBLIC_BASE_PATH` and sets both `basePath` and `assetPrefix`. Unset means no prefix.
+- The helper `src/lib/assetPath.ts` prefixes root-relative asset paths (`/images/…`) with the base path, and is a no-op when it is unset. Keep running root-relative image paths through it.
 
-If the repo is renamed or moved to a different subpath, update `NEXT_PUBLIC_BASE_PATH` in `.github/workflows/deploy.yml`.
+To host under a subpath, set `NEXT_PUBLIC_BASE_PATH` (for example `/jbarr-v5-migrated`) in the build step of the workflow.

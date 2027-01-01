@@ -25,7 +25,7 @@ No test framework is configured.
 | Header (site name, theme toggle, nav) | `Header.tsx` | |
 | Hero (the page's only `<h1>`) | `Hero.tsx` | |
 | Teams I've worked with | `Teams.tsx` | `#teams` |
-| Three ways to work together | `Services.tsx` | `#services` |
+| Four ways to work together | `Services.tsx` | `#services` |
 | Work I've led | `CaseStudies.tsx`, `CaseStudy.tsx` | `#work` |
 | How it works | `Process.tsx` | |
 | Product, design and code in one person | `About.tsx` | `#about` |

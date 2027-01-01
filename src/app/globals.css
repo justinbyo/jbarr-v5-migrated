@@ -802,6 +802,7 @@ section.hero {
   font-size: 1.3125rem;
   margin-top: 18px;
   max-width: 700px;
+  text-wrap: pretty;
 }
 
 .home .hero--headline + .hero--intro {
@@ -863,7 +864,8 @@ section.services {
 .services--list {
   display: grid;
   gap: 28px;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  /* The 34% floor caps this at two columns, so four cards never leave one alone */
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, max(300px, 34%)), 1fr));
 }
 
 .service {

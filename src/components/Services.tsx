@@ -21,6 +21,19 @@ const SERVICES: Service[] = [
     timing: "About two weeks",
   },
   {
+    quote: "“We keep guessing what our customers need.”",
+    name: "Customer interviews",
+    description:
+      "I talk with the people who use your product, find out what they’re trying to do and what gets in their way, and help you decide what to solve first.",
+    deliverables: [
+      "An interview plan and questions",
+      "One-on-one interviews with your customers",
+      "The patterns I heard, in their own words",
+      "A ranked list of problems to solve",
+    ],
+    timing: "Three to four weeks",
+  },
+  {
     quote: "“We have an idea, but no way to know if it’s worth building.”",
     name: "Prototype sprint",
     description:
@@ -52,7 +65,7 @@ export default function Services() {
   return (
     <section className="services" id="services">
       <div className="services--inner">
-        <h2 className="section--heading">Three ways to work together</h2>
+        <h2 className="section--heading">Four ways to work together</h2>
         <p className="services--intro">
           Start small. If the first project earns its keep, we do the next one.
         </p>

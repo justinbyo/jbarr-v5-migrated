@@ -6,8 +6,8 @@ export default function Hero() {
         I make the apps and websites people depend on easier to use.
       </h1>
       <p className="hero--intro">
-        I work closely with your team to get to the root of the problem and figure out the right
-        solution. Then I design and build it.
+        I work closely with your team and your customers to get to the root of the problem and
+        figure out the right solution. Then I design and build it.
       </p>
       <p className="hero--intro">
         I&rsquo;ve done it for GitHub&rsquo;s 180 million users, for Nissan, and for a security

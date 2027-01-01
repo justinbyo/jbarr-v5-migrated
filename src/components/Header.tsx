@@ -1,3 +1,4 @@
+import { RESUME_URL } from "@/lib/links";
 import ThemeToggle from "./ThemeToggle";
 
 function SiteName() {
@@ -18,7 +19,7 @@ export default function Header({ variant }: { variant?: "portfolio" }) {
             <ThemeToggle />
             <a
               className="nav-button resume-link"
-              href="https://docs.google.com/document/d/1GYAtmDI-ciMgXkVksxFhqL3De6NcDGubUkDek7IPXjY/edit?usp=sharing"
+              href={RESUME_URL}
               target="_blank"
               rel="noopener noreferrer"
             >

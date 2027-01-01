@@ -32,7 +32,7 @@ No test framework is configured.
 | Let's work together | `Contact.tsx` | `#contact` |
 | Footer | `Footer.tsx` | |
 
-Repeated content (teams, services, steps) lives in an array at the top of its component. `About.tsx` shows `public/images/justin.jpg` if that file exists at build time, and a single text column if not. `Header.tsx` has a `portfolio` variant with the Resumé link instead of the nav. `CTA.tsx` and `Footnotes.tsx` are currently unused, but `/portfolio` uses the `section.cta` styles.
+Repeated content (teams, services, steps) lives in an array at the top of its component. `About.tsx` shows `public/images/justin.jpg` if that file exists at build time, and a single text column if not. `Header.tsx` has a `portfolio` variant with the Resumé link instead of the nav. The resumé URL lives in `src/lib/links.ts` and is shared with the footer. `CTA.tsx` and `Footnotes.tsx` are currently unused, but `/portfolio` uses the `section.cta` styles.
 
 **Styling** — Hand-written CSS using custom properties in `src/app/globals.css` (not Tailwind utility classes). Includes a Meyer reset, semantic color variables for light/dark themes, and responsive breakpoints at 889px (home page case studies stack, header toggle shows only its icon), 767px and 580px. The home page is wrapped in `.home`, and its styles override the global element rules (`section`, `h2`, `p`, `li`, `a`, `img`) without changing them, because `/portfolio` depends on those rules. Tailwind is imported but only used for its base layer — all visual styling is done with vanilla CSS.
 
